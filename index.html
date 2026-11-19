@@ -1780,35 +1780,43 @@
         safety = "Sàn nhà khô ráo, không trơn trượt; loại bỏ các vật nhọn xung quanh đường chạy.";
       }
       // ==========================================
-      // NHÁNH F: ĐỒ VẬT TỰ DO BẤT KỲ (DYNAMIC HEURISTIC ENGINE ĐỘC BẢN)
+      // NHÁNH F: VĂN PHÒNG PHẨM / MỸ THUẬT (BÚT CHÌ, GIẤY TRẮNG, MÀU VẼ)
+      // ==========================================
+      else if (lower.includes('bút') || lower.includes('giấy') || lower.includes('vở') || lower.includes('màu')) {
+        title = "Họa Sĩ Bịt Mắt & Thử Thách Máy Bay Phản Lực";
+        skill = "Tư duy Sáng tạo, Vận động tinh & Trí tưởng tượng không gian";
+        steps = `1. Chuẩn bị (30s): Đặt tờ giấy trắng và bút lên bàn, kẻ một đường chia đôi tờ giấy thành 2 nửa.\n` +
+                `2. Nhiệm vụ hành động: Nửa đầu tiên bé nhắm mắt vẽ một con vật theo trí nhớ trong 15 giây. Nửa còn lại bé xé ra gấp thành chiếc máy bay phản lực và phóng thử xem bay xa được mấy bước chân.\n` +
+                `3. Hoàn thành: Đặt tên cho tác phẩm vừa vẽ và kể một câu chuyện ngắn 2 câu về chuyến bay của chiếc máy bay giấy.`;
+        safety = "Sử dụng bút chì đầu tù an toàn, không cầm bút chạy nhảy quanh phòng.";
+      }
+      // ==========================================
+      // NHÁNH G: ĐỒ VẬT TỰ DO BẤT KỲ (DYNAMIC HEURISTIC ENGINE ĐỘC BẢN)
       // ==========================================
       else {
-        // Tự động phân loại 3 phong cách chơi hấp dẫn theo tuổi
+        const shortItem = displayItem.length > 35 
+          ? (displayItem.lastIndexOf(' ', 35) > 10 ? displayItem.substring(0, displayItem.lastIndexOf(' ', 35)) : displayItem.substring(0, 35))
+          : displayItem;
+
         if (ageNum <= 3) {
-          title = `Trạm Phù Thủy Khám Phá: Vũ Điệu [${displayItem.slice(0, 22)}]`;
+          title = `Trạm Khám Phá Giác Quan: ${shortItem}`;
           skill = "Kích hoạt đa giác quan (Thị giác, Xúc giác) & Phối hợp vận động";
-          steps = `1. Chuẩn bị (30s): Đặt các đồ vật [${displayItem}] vào giữa tấm thảm chơi sạch sẽ.
-` +
-                  `2. Nhiệm vụ hành động: Hướng dẫn bé chạm tay cảm nhận đồ cứng/mềm, gõ nhẹ 2 món vào nhau tạo tiếng lách cách vui tai theo nhịp vỗ tay của mẹ.
-` +
+          steps = `1. Chuẩn bị (30s): Đặt ${displayItem} vào giữa tấm thảm chơi sạch sẽ.\n` +
+                  `2. Nhiệm vụ hành động: Hướng dẫn bé chạm tay cảm nhận đồ cứng/mềm, gõ nhẹ 2 món vào nhau tạo tiếng lách cách vui tai theo nhịp vỗ tay của mẹ.\n` +
                   `3. Hoàn thành: Bé tự nhặt từng món đồ cất vào rổ và cùng mẹ reo vang "HOAN HÔ BÉ TỰ LẬP!"`;
           safety = "Kiểm tra kỹ các góc cạnh nhẵn nhụi, không bụi bẩn và không có chi tiết sắc nhọn.";
         } else if (ageNum <= 5) {
-          title = `Đấu Trường Tiếp Sức Tốc Độ Cùng [${displayItem.slice(0, 20)}]`;
+          title = `Thử Thách Sáng Tạo Cùng ${shortItem}`;
           skill = "Vận động nhanh nhẹn, Tuân thủ luật chơi & Tự tin biểu đạt";
-          steps = `1. Chuẩn bị (30s): Đặt [${displayItem}] ở một đầu phòng làm 'trạm tiếp tế'. Đặt 1 chiếc rổ/ghế ở đầu phòng kia làm 'kho bí mật'.
-` +
-                  `2. Nhiệm vụ hành động: Bé xuất phát, chạy nhanh đến trạm lấy 1 món đồ, giơ cao qua đầu và chạy tiếp sức mang về kho mà không đánh rơi.
-` +
+          steps = `1. Chuẩn bị (30s): Đặt ${displayItem} ở một đầu phòng làm 'trạm tiếp tế'. Đặt 1 chiếc rổ/ghế ở đầu phòng kia làm 'kho bí mật'.\n` +
+                  `2. Nhiệm vụ hành động: Bé xuất phát, chạy nhanh đến trạm lấy 1 món đồ, giơ cao qua đầu và chạy tiếp sức mang về kho mà không đánh rơi.\n` +
                   `3. Hoàn thành: Sau khi chuyển hết đồ vật, bé tự đếm to số lượng và thuyết minh ngắn 1 câu cho ba mẹ nghe về công dụng món đồ bé thích nhất.`;
           safety = "Dọn sạch đường chạy giữa hai trạm, không để trẻ chạy gần bậc tam cấp.";
         } else {
-          title = `Kỹ Sư Trọng Lực & Thử Thách Cân Bằng [${displayItem.slice(0, 20)}]`;
+          title = `Kỹ Sư Trọng Lực & Cân Bằng ${shortItem}`;
           skill = "Tư duy Logic STEM, Thăng bằng vật lý & Giải quyết thử thách";
-          steps = `1. Chuẩn bị (30s): Đặt toàn bộ [${displayItem}] lên mặt bàn phẳng.
-` +
-                  `2. Nhiệm vụ hành động: Bé tự sáng tạo cách xếp chồng các món đồ lên nhau thành một ngọn tháp cao nhất có thể mà không bị ngã đổ trong 10 giây.
-` +
+          steps = `1. Chuẩn bị (30s): Đặt toàn bộ ${displayItem} lên mặt bàn phẳng.\n` +
+                  `2. Nhiệm vụ hành động: Bé tự sáng tạo cách xếp chồng các món đồ lên nhau thành một ngọn tháp cao nhất có thể mà không bị ngã đổ trong 10 giây.\n` +
                   `3. Hoàn thành: Đo xem ngọn tháp cao được bao nhiêu gang tay của bé, tự vẽ lại kết cấu chiến thắng ra giấy để ghi danh kỷ lục gia đình.`;
           safety = "Dùng đồ vật nhẹ, tránh đồ sứ hoặc thủy tinh dễ nứt vỡ khi đổ tháp.";
         }
