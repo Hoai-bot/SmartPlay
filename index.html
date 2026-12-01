@@ -517,7 +517,7 @@
         <div id="payment-qr-section" class="space-y-3">
           <div class="bg-gradient-to-b from-slate-50 to-white p-3 rounded-2xl border border-slate-200 text-center shadow-inner">
             <div class="w-44 h-44 mx-auto bg-white p-2 rounded-xl shadow-sm border border-slate-100 flex items-center justify-center relative">
-              <img id="vietqr-image" src="" alt="VietQR VietinBank" class="w-full h-full object-contain rounded-lg">
+              <img id="vietqr-image" src="" alt="VietQR BIDV" class="w-full h-full object-contain rounded-lg">
               <div id="qr-loading-spinner" class="absolute inset-0 bg-white/80 rounded-xl flex items-center justify-center text-brand-700 text-xs font-bold gap-1.5">
                 <i class="fa-solid fa-spinner fa-spin"></i> Đang tải mã QR...
               </div>
@@ -525,24 +525,24 @@
             <p class="text-[10px] text-slate-400 mt-1.5">Mã QR động chuẩn Napas 247 • Tự động điền số tiền & nội dung</p>
           </div>
 
-          <!-- Thông tin tài khoản VietinBank -->
+          <!-- Thông tin tài khoản BIDV -->
           <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 text-[11px] space-y-1.5 font-mono">
             <div class="flex justify-between items-center text-slate-600">
               <span>Ngân hàng:</span>
-              <span class="font-bold text-slate-900">VietinBank (Công Thương)</span>
+              <span class="font-bold text-slate-900">BIDV (Đầu Tư & Phát Triển)</span>
             </div>
             <div class="flex justify-between items-center text-slate-600">
               <span>Số tài khoản:</span>
               <div class="flex items-center gap-1.5">
-                <span class="font-bold text-slate-900 font-mono">114002975689</span>
-                <button onclick="copyPaymentText('114002975689', 'Đã sao chép STK!')" class="text-[10px] px-1.5 py-0.5 bg-white border border-slate-200 rounded text-brand-700 hover:bg-slate-100 font-sans" title="Sao chép">
+                <span class="font-bold text-slate-900 font-mono">96247JAM17</span>
+                <button onclick="copyPaymentText('96247JAM17', 'Đã sao chép STK!')" class="text-[10px] px-1.5 py-0.5 bg-white border border-slate-200 rounded text-brand-700 hover:bg-slate-100 font-sans" title="Sao chép">
                   <i class="fa-regular fa-copy"></i>
                 </button>
               </div>
             </div>
             <div class="flex justify-between items-center text-slate-600">
               <span>Chủ tài khoản:</span>
-              <span class="font-bold text-slate-900 text-[10px] text-right truncate max-w-[200px]" title="CTY TNHH IC DUONG VAO TUONG LAI CUA BAN">CTY TNHH IC DUONG VAO TUONG LAI CUA BAN</span>
+              <span class="font-bold text-slate-900 text-[10px] text-right truncate max-w-[200px]" title="NGUYEN MANH HOAI">NGUYEN MANH HOAI</span>
             </div>
             <div class="flex justify-between items-center text-slate-600">
               <span>Số tiền:</span>
@@ -1460,8 +1460,8 @@
       if (amountEl) amountEl.innerText = currentPlanAmount.toLocaleString('vi-VN') + 'đ';
       if (memoEl) memoEl.innerText = currentOrderCode;
 
-      // API VietQR chuẩn cho VietinBank (Mã ngân hàng: ICB - STK: 114002975689)
-      const qrUrl = `https://img.vietqr.io/image/ICB-114002975689-compact2.png?amount=${currentPlanAmount}&addInfo=${encodeURIComponent(currentOrderCode)}&accountName=CTY%20TNHH%20IC%20DUONG%20VAO%20TUONG%20LAI%20CUA%20BAN`;
+      // API VietQR chuẩn cho BIDV (Mã ngân hàng: BIDV - Tài khoản VA SePay: 96247JAM17)
+      const qrUrl = `https://img.vietqr.io/image/BIDV-96247JAM17-compact2.png?amount=${currentPlanAmount}&addInfo=${encodeURIComponent(currentOrderCode)}&accountName=NGUYEN%20MANH%20HOAI`;
 
       if (spinner) spinner.classList.remove('hidden');
       if (qrImg) {
