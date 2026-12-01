@@ -523,8 +523,8 @@
             <div class="flex justify-between items-center text-slate-600">
               <span>Số tài khoản:</span>
               <div class="flex items-center gap-1.5">
-                <span class="font-bold text-slate-900 font-mono">96247JAM17</span>
-                <button onclick="copyPaymentText('96247JAM17', 'Đã sao chép STK!')" class="text-[10px] px-1.5 py-0.5 bg-white border border-slate-200 rounded text-brand-700 hover:bg-slate-100 font-sans" title="Sao chép">
+                <span class="font-bold text-slate-900 font-mono">6411046090</span>
+                <button onclick="copyPaymentText('6411046090', 'Đã sao chép STK!')" class="text-[10px] px-1.5 py-0.5 bg-white border border-slate-200 rounded text-brand-700 hover:bg-slate-100 font-sans" title="Sao chép">
                   <i class="fa-regular fa-copy"></i>
                 </button>
               </div>
@@ -1437,8 +1437,8 @@
       if (amountEl) amountEl.innerText = currentPlanAmount.toLocaleString('vi-VN') + 'đ';
       if (memoEl) memoEl.innerText = currentOrderCode;
 
-      // API VietQR chính thức của SePay hỗ trợ tài khoản ảo VA (BIDV - VA: 96247JAM17)
-      const qrUrl = `https://qr.sepay.vn/img?acc=96247JAM17&bank=BIDV&amount=${currentPlanAmount}&des=${encodeURIComponent(currentOrderCode)}`;
+      // API VietQR chính thức của SePay hỗ trợ tài khoản ảo VA (BIDV - VA: 6411046090)
+      const qrUrl = `https://qr.sepay.vn/img?acc=6411046090&bank=BIDV&amount=${currentPlanAmount}&des=${encodeURIComponent(currentOrderCode)}`;
 
       if (spinner) spinner.classList.remove('hidden');
       if (qrImg) {
