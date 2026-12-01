@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -75,7 +75,6 @@
         break-after: page;
       }
     }
-
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
@@ -86,8 +85,6 @@
   <!-- LEGAL DISCLAIMER MODAL -->
   <div id="legalModal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
-      
-      <!-- Header Modal kèm nút chọn ngôn ngữ trực tiếp -->
       <div class="flex items-center justify-between mb-3">
         <div class="flex items-center gap-2 text-amber-600">
           <span class="text-2xl">🛡️</span>
@@ -372,7 +369,6 @@
       </div>
     </section>
 
-  
     <!-- TAB 4: TRỢ LÝ AI GỢI Ý TRÒ CHƠI (AI PROMPT PLAY ASSISTANT - VIP/PRO) -->
     <section id="section-ai" class="space-y-6 hidden">
       <!-- AI HERO BANNER -->
@@ -438,7 +434,6 @@
             <span class="text-xs font-mono font-bold text-slate-400">#AI-CUSTOM</span>
           </div>
 
-          <!-- Dynamic Illustration for AI result -->
           <div id="ai-result-illustration" class="w-full h-36 md:h-44 rounded-2xl overflow-hidden shadow-inner border border-slate-100 bg-slate-50 flex items-center justify-center"></div>
 
           <div>
@@ -464,7 +459,6 @@
             </div>
           </div>
 
-          <!-- Action Buttons for AI Card -->
           <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row gap-2">
             <button onclick="markAiCompleted()" class="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-xs shadow-md hover:from-emerald-600 hover:to-teal-700 active:scale-95 transition flex items-center justify-center gap-2">
               <i class="fa-solid fa-circle-check text-sm"></i>
@@ -483,7 +477,6 @@
     <div id="vipPaywallModal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden overflow-y-auto">
       <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-amber-200 text-slate-800 space-y-4 my-8">
         
-        <!-- Header -->
         <div class="text-center space-y-1">
           <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 to-sun-500 text-white text-2xl flex items-center justify-center mx-auto mb-1.5 shadow-md shadow-amber-500/20">
             👑
@@ -493,7 +486,6 @@
           <p class="text-xs text-slate-500 max-w-xs mx-auto">Quét mã VietQR bên dưới bằng bất kỳ ứng dụng ngân hàng nào. Hệ thống tự động kích hoạt VIP trong 3 giây!</p>
         </div>
 
-        <!-- Chọn Gói VIP -->
         <div class="grid grid-cols-2 gap-2 text-xs">
           <button id="plan-btn-month" onclick="selectVipPlan(49000, 'month')" class="p-2.5 rounded-2xl border-2 border-brand-600 bg-brand-50 text-brand-900 font-bold transition flex flex-col items-center">
             <span class="text-[11px] font-semibold text-slate-600">Gói 1 Tháng</span>
@@ -506,14 +498,12 @@
           </button>
         </div>
 
-        <!-- MÀN HÌNH CHÚC MỪNG KHI THANH TOÁN THÀNH CÔNG -->
         <div id="payment-success-box" class="hidden p-5 bg-emerald-50 border-2 border-emerald-500 rounded-2xl text-center space-y-2">
           <div class="text-4xl animate-bounce">🎉</div>
           <h4 class="text-base font-black text-emerald-900">THANH TOÁN THÀNH CÔNG!</h4>
           <p class="text-xs text-emerald-800 font-medium">Hệ thống đã tự động kích hoạt tài khoản VIP của bạn. Tận hưởng trợ lý AI không giới hạn!</p>
         </div>
 
-        <!-- KHUNG VIETQR NẠP ĐỘNG -->
         <div id="payment-qr-section" class="space-y-3">
           <div class="bg-gradient-to-b from-slate-50 to-white p-3 rounded-2xl border border-slate-200 text-center shadow-inner">
             <div class="w-44 h-44 mx-auto bg-white p-2 rounded-xl shadow-sm border border-slate-100 flex items-center justify-center relative">
@@ -525,7 +515,6 @@
             <p class="text-[10px] text-slate-400 mt-1.5">Mã QR động chuẩn Napas 247 (SePay) • Tự động điền số tiền & nội dung</p>
           </div>
 
-          <!-- Thông tin tài khoản BIDV -->
           <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 text-[11px] space-y-1.5 font-mono">
             <div class="flex justify-between items-center text-slate-600">
               <span>Ngân hàng:</span>
@@ -559,7 +548,6 @@
             </div>
           </div>
 
-          <!-- Trạng thái lắng nghe thanh toán tự động -->
           <div id="payment-status-box" class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-800 font-medium">
             <i class="fa-solid fa-spinner fa-spin text-amber-600"></i>
             <span>Đang đợi chuyển khoản... (Tự động kích hoạt)</span>
@@ -571,7 +559,6 @@
           </button>
         </div>
 
-        <!-- Ô nhập mã VIP thủ công dự phòng -->
         <details class="text-[11px] text-slate-500 pt-1 border-t border-slate-100">
           <summary class="cursor-pointer text-slate-400 hover:text-slate-600 font-medium select-none">
             Hoặc nhập mã VIP kích hoạt trực tiếp
@@ -634,7 +621,7 @@
     </div>
   </footer>
 
-  <!-- SCRIPT LOGIC VỚI CƠ CHẾ NẠP ĐỘNG TỪ 3 FILE JSON -->
+  <!-- SCRIPT LOGIC -->
   <script>
     const I18N = {
       vi: {
@@ -705,9 +692,6 @@
     const defaultLang = browserLang.toLowerCase().startsWith('vi') ? 'vi' : 'en';
     let currentLang = localStorage.getItem('smartplay_lang') || defaultLang;
 
-    // Kho lưu trữ 300 trò chơi
-    
-    // HỆ THỐNG ĐỒ HỌA VECTOR CHO THẺ BÀI & BẢN IN
     const GAME_VECTORS = {
       tunnel: `
         <svg viewBox="0 0 400 200" class="w-full h-full rounded-2xl" xmlns="http://www.w3.org/2000/svg">
@@ -836,7 +820,6 @@
 
     let ALL_GAMES = [{"STT": 1, "Tên trò chơi": "Đường Hầm Bí Mật", "Độ tuổi": "1-3 tuổi", "Vị trí / Không gian": "Phòng khách", "Vật dụng chính (0đ)": "Thùng carton lớn", "Kỹ năng phát triển": "Vận động thô", "Cách chơi (Nhiệm vụ 3 bước)": "Mẹ khoét 2 đầu thùng carton tạo hầm chui. Giấu một chú gấu bông ở cuối hầm. Bé bò qua hầm để 'giải cứu' bạn gấu mang về cho mẹ.", "Rà soát An toàn (Safety Rule)": "An toàn: Đảm bảo thùng sạch, không còn ghim bấm kim loại hay góc nhọn."}, {"STT": 2, "Tên trò chơi": "Cây Cầu Gối Xốp", "Độ tuổi": "1-3 tuổi", "Vị trí / Không gian": "Phòng khách", "Vật dụng chính (0đ)": "Gối sofa, chăn cuộn", "Kỹ năng phát triển": "Cân bằng & Phản xạ", "Cách chơi (Nhiệm vụ 3 bước)": "Xếp các gối thành hàng thẳng tạo thành 'cầu qua suối'. Bé bước từng bước vững chãi trên gối, cố gắng không chạm chân xuống sàn nhà.", "Rà soát An toàn (Safety Rule)": "An toàn: Sàn không trơn trượt, đặt gối sát nhau để bé không hụt chân."}, {"STT": 3, "Tên trò chơi": "Bác Nông Dân Thu Hoạch", "Độ tuổi": "1-3 tuổi", "Vị trí / Không gian": "Nhà bếp", "Vật dụng chính (0đ)": "Rổ nhựa, củ quả lớn (khoai tây, dưa chuột)", "Kỹ năng phát triển": "Phân loại & Khéo léo", "Cách chơi (Nhiệm vụ 3 bước)": "Rải củ quả sạch ra sàn nhà bếp. Đưa cho bé một chiếc rổ nhựa và bảo bé đi thu hoạch từng củ mang bỏ vào rổ cho mẹ nấu súp.", "Rà soát An toàn (Safety Rule)": "An toàn: Chỉ dùng củ quả to, rửa sạch, không dùng đồ dễ dập vỡ."}, {"STT": 4, "Tên trò chơi": "Dàn Trống Nồi Niêu", "Độ tuổi": "1-3 tuổi", "Vị trí / Không gian": "Nhà bếp", "Vật dụng chính (0đ)": "Nồi nhôm, muôi gỗ, thìa silicon", "Kỹ năng phát triển": "Cảm thụ âm thanh", "Cách chơi (Nhiệm vụ 3 bước)": "Úp ngược 2-3 chiếc nồi hoặc âu inox. Cho bé muôi gỗ gõ nhẹ tạo thành các tiết tấu to - nhỏ, nhanh - chậm theo mẹ vỗ tay.", "Rà soát An toàn (Safety Rule)": "An toàn: Dùng dụng cụ bằng gỗ hoặc silicon để tránh trầy xước và giảm bớt tiếng chói tai."}, {"STT": 5, "Tên trò chơi": "Bong Bóng Giấy Khổng Lồ", "Độ tuổi": "1-3 tuổi", "Vị trí / Không gian": "Phòng khách", "Vật dụng chính (0đ)": "Báo cũ/Giấy nháp sạch, chậu nhựa", "Kỹ năng phát triển": "Vận động tinh", "Cách chơi (Nhiệm vụ 3 bước)": "Cho bé xé vụn giấy báo thành từng dải, sau đó vò tròn thành các 'quả bóng giấy'. Đặt chậu cách 1 bước chân để bé ném bóng vào chậu.", "Rà soát An toàn (Safety Rule)": "An toàn: Không dùng giấy bấm kim, tránh mực in lem nhiều vào tay bé."}, {"STT": 6, "Tên trò chơi": "Đoàn Tàu Tất Chân", "Độ tuổi": "1-3 tuổi", "Vị trí / Không gian": "Phòng ngủ", "Vật dụng chính (0đ)": "Những chiếc tất sạch cuộn tròn, hộp nhựa", "Kỹ năng phát triển": "Nhận biết màu sắc & Gắn kết", "Cách chơi (Nhiệm vụ 3 bước)": "Cuộn các đôi tất sạch thành từng cuộn tròn. Bé ngồi xếp các cuộn tất nối đuôi nhau thành một đoàn tàu dài chạy quanh thảm.", "Rà soát An toàn (Safety Rule)": "An toàn: Tất sạch, không có dây chun lỏng lẻo dễ vướng."}, {"STT": 7, "Tên trò chơi": "Băng Dính Cứu Hộ", "Độ tuổi": "1-3 tuổi", "Vị trí / Không gian": "Phòng khách", "Vật dụng chính (0đ)": "Băng dính giấy, thú bông/ô tô đồ chơi", "Kỹ năng phát triển": "Rèn tính kiên nhẫn", "Cách chơi (Nhiệm vụ 3 bước)": "Dán 2-3 dải băng dính giấy nhẹ lên lưng đồ chơi xuống sàn hoặc mặt bàn thấp. Nhiệm vụ của bé là bóc băng dính ra để giải cứu đồ chơi.", "Rà soát An toàn (Safety Rule)": "An toàn: Dùng băng dính giấy y tế hoặc giấy sơn dễ bóc, không để lại keo dính."}, {"STT": 8, "Tên trò chơi": "Thả Nắp Đậy Thần Kỳ", "Độ tuổi": "1-3 tuổi", "Vị trí / Không gian": "Phòng khách", "Vật dụng chính (0đ)": "Hộp bánh quy rỗng khoét lỗ, nắp chai lớn (>4cm)", "Kỹ năng phát triển": "Phối hợp tay - mắt", "Cách chơi (Nhiệm vụ 3 bước)": "Khoét một khe vừa phải trên nắp hộp. Bé nhặt từng nắp chai to hoặc miếng bìa cứng thả lọt qua khe hộp và lắng nghe tiếng lách cách vui tai.", "Rà soát An toàn (Safety Rule)": "An toàn: Nắp chai to trên 4cm, tuyệt đối không dùng nắp nhỏ dưới 3cm."}, {"STT": 9, "Tên trò chơi": "Bắt Cá Dưới Nước", "Độ tuổi": "1-3 tuổi", "Vị trí / Không gian": "Ban công/Phòng tắm", "Vật dụng chính (0đ)": "Thau nước nhỏ, nắp chai nổi, muôi thủng", "Kỹ năng phát triển": "Tập trung & Khéo léo", "Cách chơi (Nhiệm vụ 3 bước)": "Thả vài nắp chai nhựa nổi bồng bềnh trên chậu nước sạch. Bé dùng muôi múc canh vớt từng 'chú cá nắp chai' cho vào một chiếc bát bên cạnh.", "Rà soát An toàn (Safety Rule)": "An toàn: Mực nước thấp dưới 5cm, có thảm chống trượt dưới chân bé."}, {"STT": 10, "Tên trò chơi": "Cung Điện Mền Mơ", "Độ tuổi": "1-3 tuổi", "Vị trí / Không gian": "Phòng ngủ", "Vật dụng chính (0đ)": "Ga trải giường, 2 chiếc ghế tựa", "Kỹ năng phát triển": "Trí tưởng tượng", "Cách chơi (Nhiệm vụ 3 bước)": "Phủ ga giường qua 2 ghế tạo thành lều nhỏ. Cho vài quyển sách tranh và đèn ngủ nhỏ vào trong để bé ngồi 'trốn tìm' và lật sách xem hình.", "Rà soát An toàn (Safety Rule)": "An toàn: Ghế nặng, cố định chắc chắn, không bị lật ngã."}, {"STT": 101, "Tên trò chơi": "Đường Đua Siêu Cấp", "Độ tuổi": "4-5 tuổi", "Vị trí / Không gian": "Sàn phòng khách", "Vật dụng chính (0đ)": "Băng dính giấy, ô tô đồ chơi", "Kỹ năng phát triển": "Không gian & Định hướng", "Cách chơi (Nhiệm vụ 3 bước)": "Dán băng dính làm đường giao thông có ngã 3, vòng xuyến và bãi đỗ xe. Bé điều khiển ô tô tuân thủ biển báo do bé tự vẽ.", "Rà soát An toàn (Safety Rule)": "An toàn: Dán băng dính trên mặt sàn nhẵn, gỡ sạch sau khi chơi để tránh trơn."}, {"STT": 102, "Tên trò chơi": "Mê Cung Lõi Giấy", "Độ tuổi": "4-5 tuổi", "Vị trí / Không gian": "Cánh cửa / Tường", "Vật dụng chính (0đ)": "Lõi giấy vệ sinh, bi ve to/bóng bàn, băng dính", "Kỹ năng phát triển": "Tư duy STEM", "Cách chơi (Nhiệm vụ 3 bước)": "Dán các lõi giấy nghiêng so le trên cánh cửa tủ tạo đường trượt dốc. Bé thả bóng bàn từ đỉnh xem bóng có lăn trúng đích vào rổ phía dưới không.", "Rà soát An toàn (Safety Rule)": "An toàn: Dùng bóng bàn hoặc quả cầu xốp to, không dùng bi ve quá nhỏ tránh nuốt."}, {"STT": 103, "Tên trò chơi": "Sàn Nhà Là Dung Nham (The Floor is Lava)", "Độ tuổi": "4-5 tuổi", "Vị trí / Không gian": "Phòng khách", "Vật dụng chính (0đ)": "Đệm sofa, gối ôm, khăn tắm", "Kỹ năng phát triển": "Vận động & Cân bằng", "Cách chơi (Nhiệm vụ 3 bước)": "Tưởng tượng sàn nhà biến thành hồ dung nham nóng. Bé phải tìm cách di chuyển từ ghế này sang ghế kia bằng cách bước lên 'hòn đá gối'.", "Rà soát An toàn (Safety Rule)": "An toàn: Đảm bảo khoảng cách giữa các gối vừa tầm chân bé, loại bỏ đồ sắc nhọn xung quanh."}, {"STT": 104, "Tên trò chơi": "Thợ Rèn Chữ Bằng Đũa", "Độ tuổi": "4-5 tuổi", "Vị trí / Không gian": "Bàn ăn", "Vật dụng chính (0đ)": "Đũa ăn cơm, que kem cũ", "Kỹ năng phát triển": "Ngôn ngữ & Hình học", "Cách chơi (Nhiệm vụ 3 bước)": "Cho bé 10 đôi đũa. Thử thách bé tự xếp các chữ cái đơn giản (A, H, T, L) hoặc các hình học (tam giác, vuông, ngôi sao) trên mặt bàn.", "Rà soát An toàn (Safety Rule)": "An toàn: Dùng đũa gỗ tròn nhẵn, không dằm xước."}, {"STT": 105, "Tên trò chơi": "Tiệm Giặt Là Nhí", "Độ tuổi": "4-5 tuổi", "Vị trí / Không gian": "Ban công / Góc phòng", "Vật dụng chính (0đ)": "Kẹp quần áo gỗ/nhựa, dây dù, khăn tay", "Kỹ năng phát triển": "Vận động tinh & Độc lập", "Cách chơi (Nhiệm vụ 3 bước)": "Căng 1 sợi dây dù ngang tầm ngực bé. Cho bé chậu khăn tay sạch và rổ kẹp áo. Bé dùng 2 ngón tay bóp kẹp phơi từng chiếc khăn lên dây.", "Rà soát An toàn (Safety Rule)": "An toàn: Cố định dây chắc chắn ở độ cao an toàn, kẹp lò xo nhẹ lực."}, {"STT": 106, "Tên trò chơi": "Bảo Tàng Bóng Tối", "Độ tuổi": "4-5 tuổi", "Vị trí / Không gian": "Phòng ngủ", "Vật dụng chính (0đ)": "Đèn pin, thú bông, bìa cứng", "Kỹ năng phát triển": "Quan sát & Tưởng tượng", "Cách chơi (Nhiệm vụ 3 bước)": "Kéo rèm tắt đèn phòng ngủ. Chiếu đèn pin qua các món đồ chơi để bóng đổ lên tường. Bé đóng vai hướng dẫn viên giải thích hình thù bóng trên tường.", "Rà soát An toàn (Safety Rule)": "An toàn: Dùng đèn pin LED ánh sáng dịu, không rọi thẳng đèn vào mắt."}, {"STT": 107, "Tên trò chơi": "Nhà Khoa Học Thổi Bóng", "Độ tuổi": "4-5 tuổi", "Vị trí / Không gian": "Bàn ăn", "Vật dụng chính (0đ)": "Ống hút giấy, quả bóng bàn hoặc cục bông", "Kỹ năng phát triển": "Kiểm soát hơi thở & Tập trung", "Cách chơi (Nhiệm vụ 3 bước)": "Dán 2 dải băng dính song song trên bàn làm đường đua. Bé ngậm ống hút thổi hơi đẩy cục bông gòn lăn dọc theo đường băng về đích mà không rớt bàn.", "Rà soát An toàn (Safety Rule)": "An toàn: Hướng dẫn bé thổi ra chứ không hít vào ống hút."}, {"STT": 108, "Tên trò chơi": "Săn Lùng Màu Cầu Vồng", "Độ tuổi": "4-5 tuổi", "Vị trí / Không gian": "Khắp nhà", "Vật dụng chính (0đ)": "Tờ giấy vẽ 6 ô màu, giỏ xách nhỏ", "Kỹ năng phát triển": "Quan sát & Phân tích", "Cách chơi (Nhiệm vụ 3 bước)": "Vẽ 6 màu cầu vồng lên giấy. Bé cầm giỏ đi quanh nhà tìm đúng 6 món đồ vật có màu tương ứng đem về đặt đúng ô màu quy định.", "Rà soát An toàn (Safety Rule)": "An toàn: Nhắc bé không với đồ trên cao, chỉ lấy đồ ở tầm tay an toàn."}, {"STT": 109, "Tên trò chơi": "Tháp Nghiêng Pisa Bìa Carton", "Độ tuổi": "4-5 tuổi", "Vị trí / Không gian": "Phòng khách", "Vật dụng chính (0đ)": "Các hộp bánh, hộp trà rỗng", "Kỹ năng phát triển": "Khéo léo & Cấu trúc", "Cách chơi (Nhiệm vụ 3 bước)": "Bé xếp chồng các vỏ hộp rỗng lên nhau sao cho tháp càng cao càng tốt mà không bị đổ vỡ. Đếm xem xếp được bao nhiêu tầng.", "Rà soát An toàn (Safety Rule)": "An toàn: Dùng vỏ hộp giấy nhẹ để khi đổ không gây đau hay va đập."}, {"STT": 110, "Tên trò chơi": "Họa Sĩ Nước Thần Kỳ", "Độ tuổi": "4-5 tuổi", "Vị trí / Không gian": "Sân gạch / Ban công", "Vật dụng chính (0đ)": "Bát nước sạch, cọ vẽ/bọt biển", "Kỹ năng phát triển": "Sáng tạo nghệ thuật", "Cách chơi (Nhiệm vụ 3 bước)": "Cho bé cầm cọ nhúng nước sạch vẽ tranh tự do lên sàn gạch men hoặc tường sân xi măng. Bức tranh sẽ tự biến mất khi khô ráo như có phép thuật.", "Rà soát An toàn (Safety Rule)": "An toàn: Lau khô nếu sàn nhà bên trong bị trơn, ưu tiên chơi ngoài ban công có lan can an toàn."}, {"STT": 201, "Tên trò chơi": "Điệp Viên Vượt Laser", "Độ tuổi": "6-8 tuổi", "Vị trí / Không gian": "Hành lang", "Vật dụng chính (0đ)": "Cuộn len hoặc dây dù, băng dính giấy", "Kỹ năng phát triển": "Linh hoạt & Giải quyết vấn đề", "Cách chơi (Nhiệm vụ 3 bước)": "Giăng các sợi len đan chéo nhau giữa 2 bức tường hành lang ở nhiều độ cao. Bé nhập vai điệp viên lách mình chui qua mà không chạm vào dây chuông.", "Rà soát An toàn (Safety Rule)": "An toàn: Dây căng vừa phải, dễ đứt nếu bị vướng mạnh để không làm ngã bé."}, {"STT": 202, "Tên trò chơi": "Kỹ Sư Cầu Giấy Chịu Lực", "Độ tuổi": "6-8 tuổi", "Vị trí / Không gian": "Bàn học", "Vật dụng chính (0đ)": "Tờ giấy A4 cũ, 10 đồng xu hoặc tẩy bút chì", "Kỹ năng phát triển": "Tư duy Kỹ thuật (STEM)", "Cách chơi (Nhiệm vụ 3 bước)": "Gấp tờ giấy A4 theo các kiểu (gấp nếp quạt, cuộn tròn, uốn vòm) bắc qua 2 chồng sách. Thử đặt từng viên tẩy lên xem kết cấu nào chịu lực tốt nhất.", "Rà soát An toàn (Safety Rule)": "An toàn: Dụng cụ học tập sạch sẽ, không dùng kéo nhọn."}, {"STT": 203, "Tên trò chơi": "Đường Đua Domino Sách Vở", "Độ tuổi": "6-8 tuổi", "Vị trí / Không gian": "Sàn nhà", "Vật dụng chính (0đ)": "20-30 cuốn sách tranh/vở cũ", "Kỹ năng phát triển": "Tính kiên trì & Vật lý cơ bản", "Cách chơi (Nhiệm vụ 3 bước)": "Dựng đứng các cuốn sách cách đều nhau thành một hàng dài uốn lượn quanh phòng. Đẩy cuốn đầu tiên để tạo hiệu ứng dây chuyền đổ liên hoàn.", "Rà soát An toàn (Safety Rule)": "An toàn: Dùng sách bìa mềm, tránh khu vực có đồ thủy tinh dễ vỡ."}, {"STT": 204, "Tên trò chơi": "Bản Đồ Kho Báu Bí Ẩn", "Độ tuổi": "6-8 tuổi", "Vị trí / Không gian": "Phòng khách / Toàn nhà", "Vật dụng chính (0đ)": "Mảnh giấy vẽ phác họa phòng, vật giấu", "Kỹ năng phát triển": "Kỹ năng đọc bản đồ & Định hướng", "Cách chơi (Nhiệm vụ 3 bước)": "Mẹ vẽ sơ đồ đơn giản của phòng khách có đánh dấu chữ 'X'. Giấu một mảnh sticker tại điểm X để bé tự quan sát bản đồ và lần ra vị trí kho báu.", "Rà soát An toàn (Safety Rule)": "An toàn: Không giấu kho báu ở nơi nguy hiểm (ổ cắm điện, kệ cao, góc bếp)."}, {"STT": 205, "Tên trò chơi": "Rạp Xiếc Rối Bóng Cổ Tích", "Độ tuổi": "6-8 tuổi", "Vị trí / Không gian": "Bàn học", "Vật dụng chính (0đ)": "Bìa carton khoét rỗng, giấy nến/A4, đèn bàn", "Kỹ năng phát triển": "Ngôn ngữ & Diễn đạt", "Cách chơi (Nhiệm vụ 3 bước)": "Dựng khung bìa carton dán giấy nến làm màn chiếu. Bé cắt bóng hình nhân vật bằng bìa cứng gắn vào que đũa, vừa chiếu đèn vừa tự biên kịch câu chuyện.", "Rà soát An toàn (Safety Rule)": "An toàn: Sử dụng kéo mũi tròn dành riêng cho học sinh, đèn bàn để khoảng cách an toàn."}, {"STT": 206, "Tên trò chơi": "Phi Đội Tên Lửa Khí Lực", "Độ tuổi": "6-8 tuổi", "Vị trí / Không gian": "Hành lang / Sân nhà", "Vật dụng chính (0đ)": "Giấy nháp, vòng hula hoop hoặc giỏ nhựa", "Kỹ năng phát triển": "Động lực học & Khéo léo", "Cách chơi (Nhiệm vụ 3 bước)": "Gấp 3 kiểu máy bay giấy khác nhau (cánh rộng, mũi nhọn, cánh ngắn). Đứng sau vạch phóng máy bay lọt qua vòng tròn mục tiêu treo giữa phòng.", "Rà soát An toàn (Safety Rule)": "An toàn: Hướng máy bay về phía thoáng đãng, không phi vào mặt người khác."}, {"STT": 207, "Tên trò chơi": "Trạm Phân Loại Khí Tượng", "Độ tuổi": "6-8 tuổi", "Vị trí / Không gian": "Ban công", "Vật dụng chính (0đ)": "Nhiệt kế gia đình, sổ ghi chép, bút màu", "Kỹ năng phát triển": "Khoa học thường thức", "Cách chơi (Nhiệm vụ 3 bước)": "Mỗi ngày bé quan sát mây trời, hướng gió thổi lá cây và nhiệt độ ở ban công vào 3 khung giờ, tự ghi chép vào bảng theo dõi thời tiết trong tuần.", "Rà soát An toàn (Safety Rule)": "An toàn: Quan sát tại ban công có rào chắn cao an toàn, không leo trèo."}, {"STT": 208, "Tên trò chơi": "Trận Chiến Cờ Ca-rô Bằng Cúc Áo", "Độ tuổi": "6-8 tuổi", "Vị trí / Không gian": "Bàn ăn", "Vật dụng chính (0đ)": "Tờ giấy kẻ ô 5x5, cúc áo/nắp chai 2 màu", "Kỹ năng phát triển": "Tư duy chiến thuật", "Cách chơi (Nhiệm vụ 3 bước)": "Kẻ sẵn bàn cờ trên giấy. Bé chơi cùng anh/chị hoặc tự bày thế cờ đối kháng dùng nắp chai xanh - đỏ chặn đường nhau để tạo hàng 4 liên tiếp.", "Rà soát An toàn (Safety Rule)": "An toàn: Dùng nắp chai hoặc cúc áo lớn, xếp gọn vào hộp sau khi chơi."}, {"STT": 209, "Tên trò chơi": "Tủ Sách Phát Thanh Viên", "Độ tuổi": "6-8 tuổi", "Vị trí / Không gian": "Góc đọc sách", "Vật dụng chính (0đ)": "Điện thoại mẹ (chỉ ghi âm âm thanh), sách truyện", "Kỹ năng phát triển": "Kỹ năng nói & Đọc hiểu", "Cách chơi (Nhiệm vụ 3 bước)": "Bé chọn một mẩu truyện ngắn yêu thích, tự tập đọc diễn cảm nhiều giọng nhân vật và ghi âm lại thành một tập postcard radio tặng mẹ nghe lúc nấu cơm.", "Rà soát An toàn (Safety Rule)": "An toàn: Tắt màn hình điện thoại, chỉ mở chế độ thu âm đặt trên bàn."}, {"STT": 210, "Tên trò chơi": "Cây Cân Thăng Bằng Tự Chế", "Độ tuổi": "6-8 tuổi", "Vị trí / Không gian": "Cửa sổ / Kệ treo", "Vật dụng chính (0đ)": "Móc phơi quần áo, 2 cốc nhựa, sợi chỉ", "Kỹ năng phát triển": "Khái niệm đo lường", "Cách chơi (Nhiệm vụ 3 bước)": "Buộc 2 chiếc cốc nhựa vào 2 đầu của móc áo rồi treo móc lên cao. Cho bé bỏ các đồ vật nhỏ (viên tẩy, nắp chai, kẹp giấy) vào 2 bên để so sánh độ nặng nhẹ.", "Rà soát An toàn (Safety Rule)": "An toàn: Treo móc áo ở tầm với chắc chắn, không dùng đồ nặng gây đứt dây."}];
 
-    // Tải dữ liệu từ 3 file JSON
     async function loadAllGameFiles() {
       try {
         const [res1, res2, res3] = await Promise.all([
@@ -849,7 +832,7 @@
         const data3 = await res3.json();
         ALL_GAMES = [...data1, ...data2, ...data3];
       } catch (err) {
-        console.warn("Không thể tải file JSON qua fetch (có thể do mở trực tiếp bằng file://), đang sử dụng fallback dự phòng.", err);
+        console.warn("Sử dụng danh sách trò chơi mặc định tích hợp sẵn.", err);
       }
     }
 
@@ -961,7 +944,6 @@
       const illustration = getIllustrationForGame(game);
 
       document.getElementById('quest-card-content').innerHTML = `
-        <!-- KHUNG MINH HỌA VECTOR NÂNG CẤP -->
         <div class="w-full h-36 md:h-44 rounded-2xl overflow-hidden shadow-inner mb-3 border border-slate-100 bg-slate-50 flex items-center justify-center">
           ${illustration}
         </div>
@@ -1130,7 +1112,6 @@
       const illustration = getIllustrationForGame(game);
 
       document.getElementById('modal-content').innerHTML = `
-        <!-- KHUNG MINH HỌA VECTOR NÂNG CẤP TRONG MODAL -->
         <div class="w-full h-36 md:h-44 rounded-2xl overflow-hidden shadow-inner mb-3 border border-slate-100 bg-slate-50 flex items-center justify-center">
           ${illustration}
         </div>
@@ -1228,9 +1209,14 @@
     }
 
     function escapeHtml(str) {
-      if (!str) return '';
-      return String(str).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, ''');
-    }
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&gt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
 
     const chkAdult = document.getElementById("chkAdult");
     const chkTerms = document.getElementById("chkTerms");
@@ -1254,7 +1240,6 @@
     }
     function openLegalModal() { document.getElementById("legalModal").classList.remove("hidden"); }
 
-    
     /* ========================================================
        PRINT FLASHCARDS ENGINE (PHYSICAL FLASHCARDS PRINT-READY)
        ======================================================== */
@@ -1263,7 +1248,6 @@
       const items = game['Vật dụng chính (0đ)'];
       const steps = game['Cách chơi (Nhiệm vụ 3 bước)'];
       const safety = game['Rà soát An toàn (Safety Rule)'];
-      const skill = game['Kỹ năng phát triển'];
       const loc = game['Vị trí / Không gian'];
       const age = game['Độ tuổi'];
       const id = game['STT'];
@@ -1273,7 +1257,6 @@
       return `
         <div class="page-break p-6 mx-auto my-4 max-w-sm border-2 border-slate-300 rounded-3xl bg-white shadow-none text-slate-800 flex flex-col justify-between" style="width: 100mm; min-height: 140mm; box-sizing: border-box;">
           <div>
-            <!-- Header Card Print -->
             <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-3">
               <div class="flex items-center gap-1.5">
                 <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-teal-100 text-teal-900">${age}</span>
@@ -1282,7 +1265,6 @@
               <span class="text-xs font-mono font-black text-slate-400">#${id}</span>
             </div>
 
-            <!-- Vector Illustration Print -->
             <div class="w-full h-32 rounded-2xl overflow-hidden mb-3 border border-slate-100 bg-slate-50 flex items-center justify-center">
               ${illustration}
             </div>
@@ -1305,7 +1287,6 @@
               <span class="font-black">${t.cardSafetyTitle}</span> ${escapeHtml(safety)}
             </div>
 
-            <!-- Footer Card Print with QR Code Mockup -->
             <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-[9px] text-slate-400">
               <div class="flex items-center gap-1">
                 <span class="font-bold text-teal-800">SmartPlay IC Da Lat</span>
@@ -1359,7 +1340,6 @@
         return;
       }
 
-      // Giới hạn in 12 thẻ mỗi lượt in để tối ưu trang giấy A4
       const printPool = filtered.slice(0, 12);
       const printBox = document.getElementById('print-container');
       printBox.innerHTML = `
@@ -1376,9 +1356,8 @@
       printBox.classList.add('hidden');
     }
 
-    
     /* ========================================================
-       AI PROMPT PLAY ASSISTANT & PILOT PAYWALL SYSTEM (SERVERLESS PROXY)
+       AI PROMPT PLAY ASSISTANT & PILOT PAYWALL SYSTEM
        ======================================================== */
     let isVipUser = localStorage.getItem('smartplay_is_vip') === 'true';
     let aiQuota = parseInt(localStorage.getItem('smartplay_ai_quota') !== null ? localStorage.getItem('smartplay_ai_quota') : '3');
@@ -1413,13 +1392,11 @@
     let paymentPollInterval = null;
 
     function openVipModal() {
-      // Tạo mã đơn hàng duy nhất dạng SP + 4 số ngẫu nhiên nếu chưa có
       if (!currentOrderCode) {
         currentOrderCode = 'SP' + Math.floor(1000 + Math.random() * 9000);
         localStorage.setItem('smartplay_pending_order', currentOrderCode);
       }
 
-      // Đặt lại giao diện modal
       const successBox = document.getElementById('payment-success-box');
       const qrSection = document.getElementById('payment-qr-section');
       if (successBox) successBox.classList.add('hidden');
@@ -1466,13 +1443,15 @@
       if (spinner) spinner.classList.remove('hidden');
       if (qrImg) {
         qrImg.onload = () => { if (spinner) spinner.classList.add('hidden'); };
+        qrImg.onerror = () => {
+          if (spinner) spinner.innerHTML = `<span class="text-rose-600 text-[11px]">Không tải được ảnh QR. Vui lòng chuyển khoản theo STK bên dưới!</span>`;
+        };
         qrImg.src = qrUrl;
       }
     }
 
     function startPaymentPolling() {
       stopPaymentPolling();
-      // Tự động kiểm tra trạng thái thanh toán mỗi 3 giây
       paymentPollInterval = setInterval(async () => {
         await checkPaymentStatus(false);
       }, 3000);
@@ -1535,7 +1514,6 @@
       showToast("🎉 CHÚC MỪNG! Tài khoản của bạn đã được nâng cấp VIP!", "success");
       updateAiQuotaDisplay();
 
-      // Tự động đóng modal sau 2.5 giây
       setTimeout(() => {
         closeVipModal();
       }, 2500);
@@ -1573,7 +1551,6 @@
         return;
       }
 
-      // Check quota & VIP status
       if (!isVipUser && aiQuota <= 0) {
         openVipModal();
         return;
@@ -1590,11 +1567,9 @@
       let resultGame = null;
 
       try {
-        // Gọi Serverless API Proxy qua /api/generate
         resultGame = await callRealGeminiApi(promptInput);
       } catch (err) {
         console.warn("Lỗi máy chủ AI:", err);
-        // Hiển thị chi tiết lỗi thực sự để phụ huynh/người dùng biết
         const errorMsg = err.message || "Kết nối gián đoạn";
         showToast("⚠️ " + errorMsg + ". Đang dùng bộ máy sư phạm nội bộ!", "warning");
         resultGame = synthesizeDynamicPedagogicalPlay(promptInput);
@@ -1605,7 +1580,6 @@
       }
 
       if (resultGame) {
-        // Deduct trial quota if not VIP
         if (!isVipUser) {
           aiQuota = Math.max(0, aiQuota - 1);
           localStorage.setItem('smartplay_ai_quota', aiQuota);
@@ -1652,7 +1626,6 @@
     function synthesizeDynamicPedagogicalPlay(prompt) {
       const lower = prompt.toLowerCase();
       
-      // 1. Phân tích độ tuổi CHÍNH XÁC bằng regex
       let ageGroup = "4-5 tuổi";
       let ageNum = 4;
       
@@ -1668,10 +1641,8 @@
         ageGroup = "1-3 tuổi"; ageNum = 2;
       }
 
-      // 2. Nhận diện mục tiêu tiếng Anh / Ngoại ngữ
       const isEnglish = lower.includes('tiếng anh') || lower.includes('english') || lower.includes('từ vựng') || lower.includes('flashcard') || lower.includes('học từ') || lower.includes('esl');
 
-      // 3. Phân tích nhóm đồ vật thực tế
       const hasBall = lower.includes('bóng') || lower.includes('pickleball') || lower.includes('tennis') || lower.includes('cầu') || lower.includes('tất cuộn');
       const hasContainer = lower.includes('cốc') || lower.includes('ly') || lower.includes('rổ') || lower.includes('chậu') || lower.includes('thau') || lower.includes('hộp') || lower.includes('thùng') || lower.includes('bát');
       const hasObstacle = lower.includes('dép') || lower.includes('giày') || lower.includes('gối') || lower.includes('ghế') || lower.includes('băng dính') || lower.includes('dây');
@@ -1680,7 +1651,6 @@
       const hasSmallItems = lower.includes('cúc') || lower.includes('nắp chai') || lower.includes('viên') || lower.includes('hạt');
       const hasFort = lower.includes('mền') || lower.includes('chăn') || lower.includes('mùng') || lower.includes('màn');
 
-      // Làm sạch tên đồ vật để hiển thị
       let cleanPrompt = prompt
         .replace(/^(nhà đang có|nhà có|hiện có|lớp có|có|đang có)\s+/i, '')
         .replace(/(cho\s+)?(bé|trẻ|con|học sinh)\s*\d*\s*tuổi.*/i, '')
@@ -1694,106 +1664,65 @@
       let steps = "";
       let safety = "";
 
-      // ==========================================
-      // NHÁNH A: CÓ YẾU TỐ HỌC TIẾNG ANH / FLASHCARD (CHUẨN TPR PHẢN XẠ)
-      // ==========================================
       if (isEnglish) {
         if (hasBall && hasContainer) {
           title = "Color Basket Ball: Đấu Trường Ném Bóng Phản Xạ";
           skill = "Phản xạ Tiếng Anh (TPR), Phối hợp tay mắt & Vận động thô";
-          steps = `1. Chuẩn bị (30s): Đặt các cốc/rổ thành hàng cách bé 1.5m, dán thẻ màu/từ vựng lên mỗi cốc. Đưa quả bóng cho bé cầm sẵn.
-` +
-                  `2. Kích hoạt nhiệm vụ: Cô giáo/Ba mẹ hô to khẩu lệnh ngắn: "Touch the Blue cup!" hoặc "Toss into Red!". Bé bật nhảy 2 bước rồi ném bóng vào đúng cốc được gọi tên.
-` +
+          steps = `1. Chuẩn bị (30s): Đặt các cốc/rổ thành hàng cách bé 1.5m, dán thẻ màu/từ vựng lên mỗi cốc. Đưa quả bóng cho bé cầm sẵn.\n` +
+                  `2. Kích hoạt nhiệm vụ: Cô giáo/Ba mẹ hô to khẩu lệnh ngắn: "Touch the Blue cup!" hoặc "Toss into Red!". Bé bật nhảy 2 bước rồi ném bóng vào đúng cốc được gọi tên.\n` +
                   `3. Phát âm & Ăn mừng: Khi bóng lọt vào cốc, bé giơ hai tay hô vang từ vựng thật to (ví dụ: "BLUE! YES!") để ghi 1 điểm chiến thắng.`;
           safety = "Đặt cốc sát chân tường hoặc trên sàn bằng phẳng để cốc không bị trượt đổ.";
         } else if (hasObstacle || hasCardsOrPaper) {
           title = "Safari Jump: Đường Đua Nhảy Cóc Bắt Từ Vựng";
           skill = "Vận động toàn thân TPR, Ghi nhớ từ vựng qua chuyển động";
-          steps = `1. Chuẩn bị (30s): Xếp các vật dụng (dép/gối) trên sàn tạo đường chướng ngại vật zíc-zắc. Đặt flashcard từ vựng ở vạch đích.
-` +
-                  `2. Kích hoạt nhiệm vụ: Người lớn hô khẩu lệnh: "Run to the Lion!" hoặc "Jump over and touch Yellow!". Bé nhảy vượt qua hàng chướng ngại vật lao nhanh về đích.
-` +
+          steps = `1. Chuẩn bị (30s): Xếp các vật dụng (dép/gối) trên sàn tạo đường chướng ngại vật zíc-zắc. Đặt flashcard từ vựng ở vạch đích.\n` +
+                  `2. Kích hoạt nhiệm vụ: Người lớn hô khẩu lệnh: "Run to the Lion!" hoặc "Jump over and touch Yellow!". Bé nhảy vượt qua hàng chướng ngại vật lao nhanh về đích.\n` +
                   `3. Phát âm & Ăn mừng: Chạm tay vào thẻ từ, làm động tác bắt chước và đọc vang từ vựng 3 lần để hoàn thành vòng chạy.`;
           safety = "Khoảng cách giữa các vật vừa tầm bước chân trẻ, dọn sạch đồ vật trơn trượt xung quanh.";
         } else {
           title = `Flash-Action: Thử Thách Phản Xạ Nhanh Cùng [${displayItem.slice(0, 25)}]`;
           skill = "Phản xạ ngôn ngữ tức thì, Tập trung cao độ & Vận động nhanh nhẹn";
-          steps = `1. Chuẩn bị (30s): Bày đồ vật ra bàn hoặc giữa thảm chơi, quy ước mỗi món đồ đại diện cho 1 từ/hành động tiếng Anh.
-` +
-                  `2. Kích hoạt nhiệm vụ: Người hướng dẫn hô nhanh: "1 - 2 - 3, Pick the [Item]!" hoặc "Tap the [Item]!". Bé phải dùng tay chạm hoặc nhặt đúng đồ vật trong vòng 3 giây.
-` +
+          steps = `1. Chuẩn bị (30s): Bày đồ vật ra bàn hoặc giữa thảm chơi, quy ước mỗi món đồ đại diện cho 1 từ/hành động tiếng Anh.\n` +
+                  `2. Kích hoạt nhiệm vụ: Người hướng dẫn hô nhanh: "1 - 2 - 3, Pick the [Item]!" hoặc "Tap the [Item]!". Bé phải dùng tay chạm hoặc nhặt đúng đồ vật trong vòng 3 giây.\n` +
                   `3. Phát âm & Ăn mừng: Giơ đồ vật lên cao, đọc to tên đồ vật bằng tiếng Anh kèm tiếng vỗ tay ăn mừng cùng cả nhà.`;
           safety = "Đảm bảo đồ vật sạch sẽ, nhẵn cạnh an toàn cho bé cầm nắm nhanh.";
         }
-      } 
-      // ==========================================
-      // NHÁNH B: BÓNG + RỔ/HỘP (TRÒ CHƠI BẮN PHÁ / NÉM ĐÍCH)
-      // ==========================================
-      else if (hasBall && hasContainer) {
+      } else if (hasBall && hasContainer) {
         title = "Pháo Thủ Siêu Đẳng: Thử Thách Ném Trúng Đích 3 Cấp Độ";
         skill = "Ước lượng khoảng cách, Kiểm soát lực tay & Kiên trì";
-        steps = `1. Chuẩn bị (30s): Đặt rổ/hộp ở góc phòng. Dán 3 vạch băng dính trên sàn tượng trưng cho 3 cự ly: 1 điểm (gần), 2 điểm (vừa), 3 điểm (xa).
-` +
-                `2. Kích hoạt nhiệm vụ: Bé đứng tại vạch 1 điểm, ném bóng vào rổ. Khi ném trúng, bé lùi lại vạch 2 điểm và vạch 3 điểm để thử thách tay nghề pháo thủ.
-` +
+        steps = `1. Chuẩn bị (30s): Đặt rổ/hộp ở góc phòng. Dán 3 vạch băng dính trên sàn tượng trưng cho 3 cự ly: 1 điểm (gần), 2 điểm (vừa), 3 điểm (xa).\n` +
+                `2. Kích hoạt nhiệm vụ: Bé đứng tại vạch 1 điểm, ném bóng vào rổ. Khi ném trúng, bé lùi lại vạch 2 điểm và vạch 3 điểm để thử thách tay nghề pháo thủ.\n` +
                 `3. Ăn mừng: Đếm to số điểm đạt được sau 5 lượt ném: "1, 2, 3 điểm! Xuất sắc!" và ăn mừng chiến thắng.`;
         safety = "Chơi ở khu vực thoáng đãng, tránh xa cửa kính và bóng đèn thấp.";
-      }
-      // ==========================================
-      // NHÁNH C: PHÁO ĐÀI MỀN GỐI / LỀU TRẠI
-      // ==========================================
-      else if (hasFort) {
+      } else if (hasFort) {
         title = "Kiến Trúc Sư Tí Hon: Pháo Đài Bí Mật 3 Lối Vào";
         skill = "Tư duy cấu trúc không gian, Trí tưởng tượng & Tự lập độc lập";
-        steps = `1. Chuẩn bị (30s): Dùng ghế tựa làm trụ đứng, trải chăn/mền phủ qua ghế tạo mái vòm pháo đài. Xếp gối quanh chân ghế làm tường lũy.
-` +
-                `2. Kích hoạt nhiệm vụ: Bé bò luồn qua 'cửa bí mật' chui vào bên trong pháo đài, đem theo 1 món đồ chơi yêu thích và đèn pin nhỏ.
-` +
+        steps = `1. Chuẩn bị (30s): Dùng ghế tựa làm trụ đứng, trải chăn/mền phủ qua ghế tạo mái vòm pháo đài. Xếp gối quanh chân ghế làm tường lũy.\n` +
+                `2. Kích hoạt nhiệm vụ: Bé bò luồn qua 'cửa bí mật' chui vào bên trong pháo đài, đem theo 1 món đồ chơi yêu thích và đèn pin nhỏ.\n` +
                 `3. Phát triển độc lập: Bé tự bày biện phòng đọc sách mini trong lều và tự chơi độc lập không màn hình trong 20 phút.`;
         safety = "Đảm bảo ghế tựa chắc chắn không bị lật, chăn mền thoáng khí không trùm quá kín.";
-      }
-      // ==========================================
-      // NHÁNH D: DỤNG CỤ GẮP/KẸP + ĐỒ NHỎ (VẬN ĐỘNG TINH MONTESSORI)
-      // ==========================================
-      else if ((hasPincer || hasSmallItems) && (hasContainer || hasObstacle || hasPincer)) {
+      } else if ((hasPincer || hasSmallItems) && (hasContainer || hasObstacle || hasPincer)) {
         title = "Cần Cẩu Gắp Báu Vật: Đại Chiến Giải Cứu 0 Đồng";
         skill = "Vận động tinh cơ ngón tay (tiền đề cầm bút), Khéo léo & Tập trung";
-        steps = `1. Chuẩn bị (30s): Rải các đồ vật nhỏ (nắp chai, cúc áo, giấy vo viên) ra khay. Đặt 1 chiếc bát rỗng ở cự ly 1 sải tay.
-` +
-                `2. Kích hoạt nhiệm vụ: Bé dùng kẹp quần áo hoặc đũa kẹp từng món đồ di chuyển sang bát rỗng mà không làm rơi giữa đường.
-` +
+        steps = `1. Chuẩn bị (30s): Rải các đồ vật nhỏ (nắp chai, cúc áo, giấy vo viên) ra khay. Đặt 1 chiếc bát rỗng ở cự ly 1 sải tay.\n` +
+                `2. Kích hoạt nhiệm vụ: Bé dùng kẹp quần áo hoặc đũa kẹp từng món đồ di chuyển sang bát rỗng mà không làm rơi giữa đường.\n` +
                 `3. Về đích: Đếm số lượng báu vật giải cứu thành công trong 60 giây và vỗ tay tự hào khen ngợi sự kiên nhẫn của bé.`;
         safety = "Chỉ dùng đồ vật có kích thước an toàn (>3.5cm) cho bé dưới 3 tuổi để phòng ngừa ngậm nuốt.";
-      }
-      // ==========================================
-      // NHÁNH E: BĂNG DÍNH / DÉP / SÁCH (ĐƯỜNG ĐUA & VẬN ĐỘNG THÔ)
-      // ==========================================
-      else if (hasObstacle) {
+      } else if (hasObstacle) {
         title = "Đặc Nhiệm Nhí: Vượt Mê Cung Laser & Cầu Khỉ";
         skill = "Vận động thô, Giữ thăng bằng & Giải quyết vấn đề";
-        steps = `1. Chuẩn bị (30s): Dán băng dính làm các đường kẻ thẳng/zíc-zắc trên sàn hoặc xếp hàng dép thành cầu khỉ qua suối.
-` +
-                `2. Kích hoạt nhiệm vụ: Bé đi thăng bằng trên từng bước cầu, hai tay dang ngang như máy bay, chân không được chạm ra ngoài sàn nhà.
-` +
+        steps = `1. Chuẩn bị (30s): Dán băng dính làm các đường kẻ thẳng/zíc-zắc trên sàn hoặc xếp hàng dép thành cầu khỉ qua suối.\n` +
+                `2. Kích hoạt nhiệm vụ: Bé đi thăng bằng trên từng bước cầu, hai tay dang ngang như máy bay, chân không được chạm ra ngoài sàn nhà.\n` +
                 `3. Về đích: Khi chạm vạch đích cuối cùng, bé giậm chân 3 nhịp và hô to "VỀ ĐÍCH THÀNH CÔNG!" để hoàn tất thử thách.`;
         safety = "Sàn nhà khô ráo, không trơn trượt; loại bỏ các vật nhọn xung quanh đường chạy.";
-      }
-      // ==========================================
-      // NHÁNH F: VĂN PHÒNG PHẨM / MỸ THUẬT (BÚT CHÌ, GIẤY TRẮNG, MÀU VẼ)
-      // ==========================================
-      else if (lower.includes('bút') || lower.includes('giấy') || lower.includes('vở') || lower.includes('màu')) {
+      } else if (lower.includes('bút') || lower.includes('giấy') || lower.includes('vở') || lower.includes('màu')) {
         title = "Họa Sĩ Bịt Mắt & Thử Thách Máy Bay Phản Lực";
         skill = "Tư duy Sáng tạo, Vận động tinh & Trí tưởng tượng không gian";
         steps = `1. Chuẩn bị (30s): Đặt tờ giấy trắng và bút lên bàn, kẻ một đường chia đôi tờ giấy thành 2 nửa.\n` +
                 `2. Nhiệm vụ hành động: Nửa đầu tiên bé nhắm mắt vẽ một con vật theo trí nhớ trong 15 giây. Nửa còn lại bé xé ra gấp thành chiếc máy bay phản lực và phóng thử xem bay xa được mấy bước chân.\n` +
                 `3. Hoàn thành: Đặt tên cho tác phẩm vừa vẽ và kể một câu chuyện ngắn 2 câu về chuyến bay của chiếc máy bay giấy.`;
         safety = "Sử dụng bút chì đầu tù an toàn, không cầm bút chạy nhảy quanh phòng.";
-      }
-      // ==========================================
-      // NHÁNH G: ĐỒ VẬT TỰ DO BẤT KỲ (DYNAMIC HEURISTIC ENGINE ĐỘC BẢN)
-      // ==========================================
-      else {
+      } else {
         const shortItem = displayItem.length > 35 
           ? (displayItem.lastIndexOf(' ', 35) > 10 ? displayItem.substring(0, displayItem.lastIndexOf(' ', 35)) : displayItem.substring(0, 35))
           : displayItem;
@@ -1804,4 +1733,88 @@
           steps = `1. Chuẩn bị (30s): Đặt ${displayItem} vào giữa tấm thảm chơi sạch sẽ.\n` +
                   `2. Nhiệm vụ hành động: Hướng dẫn bé chạm tay cảm nhận đồ cứng/mềm, gõ nhẹ 2 món vào nhau tạo tiếng lách cách vui tai theo nhịp vỗ tay của mẹ.\n` +
                   `3. Hoàn thành: Bé tự nhặt từng món đồ cất vào rổ và cùng mẹ reo vang "HOAN HÔ BÉ TỰ LẬP!"`;
-          safety = "Ki
+          safety = "Kiểm tra kỹ các góc cạnh nhẵn nhụi, không bụi bẩn và không có chi tiết sắc nhọn.";
+        } else if (ageNum <= 5) {
+          title = `Thử Thách Sáng Tạo Cùng ${shortItem}`;
+          skill = "Vận động nhanh nhẹn, Tuân thủ luật chơi & Tự tin biểu đạt";
+          steps = `1. Chuẩn bị (30s): Đặt ${displayItem} ở một đầu phòng làm 'trạm tiếp tế'. Đặt 1 chiếc rổ/ghế ở đầu phòng kia làm 'kho bí mật'.\n` +
+                  `2. Nhiệm vụ hành động: Bé xuất phát, chạy nhanh đến trạm lấy 1 món đồ, giơ cao qua đầu và chạy tiếp sức mang về kho mà không đánh rơi.\n` +
+                  `3. Hoàn thành: Sau khi chuyển hết đồ vật, bé tự đếm to số lượng và thuyết minh ngắn 1 câu cho ba mẹ nghe về công dụng món đồ bé thích nhất.`;
+          safety = "Dọn sạch đường chạy giữa hai trạm, không để trẻ chạy gần bậc tam cấp.";
+        } else {
+          title = `Kỹ Sư Trọng Lực & Cân Bằng ${shortItem}`;
+          skill = "Tư duy Logic STEM, Thăng bằng vật lý & Giải quyết thử thách";
+          steps = `1. Chuẩn bị (30s): Đặt toàn bộ ${displayItem} lên mặt bàn phẳng.\n` +
+                  `2. Nhiệm vụ hành động: Bé tự sáng tạo cách xếp chồng các món đồ lên nhau thành một ngọn tháp cao nhất có thể mà không bị ngã đổ trong 10 giây.\n` +
+                  `3. Hoàn thành: Đo xem ngọn tháp cao được bao nhiêu gang tay của bé, tự vẽ lại kết cấu chiến thắng ra giấy để ghi danh kỷ lục gia đình.`;
+          safety = "Dùng đồ vật nhẹ, tránh đồ sứ hoặc thủy tinh dễ nứt vỡ khi đổ tháp.";
+        }
+      }
+
+      return {
+        'STT': 'AI-' + Math.floor(1000 + Math.random() * 9000),
+        'Tên trò chơi': title,
+        'Độ tuổi': ageGroup,
+        'Vị trí / Không gian': "Trong nhà",
+        'Vật dụng chính (0đ)': prompt,
+        'Kỹ năng phát triển': skill,
+        'Cách chơi (Nhiệm vụ 3 bước)': steps,
+        'Rà soát An toàn (Safety Rule)': safety
+      };
+    }
+
+    function renderAiResultCard(game) {
+      document.getElementById('ai-result-title').innerText = game['Tên trò chơi'];
+      document.getElementById('ai-result-age').innerText = game['Độ tuổi'];
+      document.getElementById('ai-result-skill').innerText = "🎯 Kỹ năng: " + game['Kỹ năng phát triển'];
+      document.getElementById('ai-result-items').innerText = game['Vật dụng chính (0đ)'];
+      
+      const formattedSteps = game['Cách chơi (Nhiệm vụ 3 bước)'].split('\n').map(s => `<p>${escapeHtml(s)}</p>`).join('');
+      document.getElementById('ai-result-steps').innerHTML = formattedSteps;
+      document.getElementById('ai-result-safety').innerText = game['Rà soát An toàn (Safety Rule)'];
+      
+      const illustration = getIllustrationForGame(game);
+      document.getElementById('ai-result-illustration').innerHTML = illustration;
+    }
+
+    function markAiCompleted() {
+      if (!currentGeneratedAiGame) return;
+      STATE.history.unshift({
+        id: currentGeneratedAiGame['STT'],
+        title: currentGeneratedAiGame['Tên trò chơi'],
+        age: currentGeneratedAiGame['Độ tuổi'],
+        date: new Date().toLocaleDateString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }),
+        minutes: 20
+      });
+      localStorage.setItem('smartplay_history', JSON.stringify(STATE.history));
+      if (typeof confetti === 'function') confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+      showToast("🎉 Tuyệt vời! Bé đã chinh phục trò chơi do AI phát minh!", "success");
+      updateBadgePill();
+      updateJourneyStats();
+    }
+
+    function printAiCard() {
+      if (!currentGeneratedAiGame) return;
+      const printBox = document.getElementById('print-container');
+      printBox.innerHTML = generateCardHtmlForPrint(currentGeneratedAiGame);
+      printBox.classList.remove('hidden');
+      window.print();
+      printBox.classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      updateAiQuotaDisplay();
+      if (!localStorage.getItem("smartplay_accepted_terms")) openLegalModal();
+      await loadAllGameFiles();
+      switchLanguage(currentLang);
+      updateBadgePill();
+      updateJourneyStats();
+
+      // Tự động kiểm tra lại đơn hàng đang chờ (nếu phụ huynh lỡ tải lại trang sau khi chuyển khoản)
+      if (!isVipUser && currentOrderCode) {
+        checkPaymentStatus(false);
+      }
+    });
+  </script>
+</body>
+</html>
