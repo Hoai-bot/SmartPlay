@@ -517,12 +517,12 @@
         <div id="payment-qr-section" class="space-y-3">
           <div class="bg-gradient-to-b from-slate-50 to-white p-3 rounded-2xl border border-slate-200 text-center shadow-inner">
             <div class="w-44 h-44 mx-auto bg-white p-2 rounded-xl shadow-sm border border-slate-100 flex items-center justify-center relative">
-              <img id="vietqr-image" src="" alt="VietQR BIDV" class="w-full h-full object-contain rounded-lg">
+              <img id="vietqr-image" src="" alt="VietQR BIDV SePay" class="w-full h-full object-contain rounded-lg">
               <div id="qr-loading-spinner" class="absolute inset-0 bg-white/80 rounded-xl flex items-center justify-center text-brand-700 text-xs font-bold gap-1.5">
                 <i class="fa-solid fa-spinner fa-spin"></i> Đang tải mã QR...
               </div>
             </div>
-            <p class="text-[10px] text-slate-400 mt-1.5">Mã QR động chuẩn Napas 247 • Tự động điền số tiền & nội dung</p>
+            <p class="text-[10px] text-slate-400 mt-1.5">Mã QR động chuẩn Napas 247 (SePay) • Tự động điền số tiền & nội dung</p>
           </div>
 
           <!-- Thông tin tài khoản BIDV -->
@@ -1229,7 +1229,7 @@
 
     function escapeHtml(str) {
       if (!str) return '';
-      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+      return String(str).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, ''');
     }
 
     const chkAdult = document.getElementById("chkAdult");
@@ -1406,7 +1406,7 @@
     }
 
     /* ========================================================
-       VIETQR AUTOMATED WEBHOOK & VIP PAYMENT SYSTEM
+       VIETQR AUTOMATED WEBHOOK & VIP PAYMENT SYSTEM (SEPAY QR)
        ======================================================== */
     let currentOrderCode = localStorage.getItem('smartplay_pending_order') || '';
     let currentPlanAmount = 49000;
@@ -1460,8 +1460,8 @@
       if (amountEl) amountEl.innerText = currentPlanAmount.toLocaleString('vi-VN') + 'đ';
       if (memoEl) memoEl.innerText = currentOrderCode;
 
-      // API VietQR chuẩn cho BIDV (Mã ngân hàng: BIDV - Tài khoản VA SePay: 96247JAM17)
-      const qrUrl = `https://img.vietqr.io/image/BIDV-96247JAM17-compact2.png?amount=${currentPlanAmount}&addInfo=${encodeURIComponent(currentOrderCode)}&accountName=NGUYEN%20MANH%20HOAI`;
+      // API VietQR chính thức của SePay hỗ trợ tài khoản ảo VA (BIDV - VA: 96247JAM17)
+      const qrUrl = `https://qr.sepay.vn/img?acc=96247JAM17&bank=BIDV&amount=${currentPlanAmount}&des=${encodeURIComponent(currentOrderCode)}`;
 
       if (spinner) spinner.classList.remove('hidden');
       if (qrImg) {
@@ -1804,83 +1804,4 @@
           steps = `1. Chuẩn bị (30s): Đặt ${displayItem} vào giữa tấm thảm chơi sạch sẽ.\n` +
                   `2. Nhiệm vụ hành động: Hướng dẫn bé chạm tay cảm nhận đồ cứng/mềm, gõ nhẹ 2 món vào nhau tạo tiếng lách cách vui tai theo nhịp vỗ tay của mẹ.\n` +
                   `3. Hoàn thành: Bé tự nhặt từng món đồ cất vào rổ và cùng mẹ reo vang "HOAN HÔ BÉ TỰ LẬP!"`;
-          safety = "Kiểm tra kỹ các góc cạnh nhẵn nhụi, không bụi bẩn và không có chi tiết sắc nhọn.";
-        } else if (ageNum <= 5) {
-          title = `Thử Thách Sáng Tạo Cùng ${shortItem}`;
-          skill = "Vận động nhanh nhẹn, Tuân thủ luật chơi & Tự tin biểu đạt";
-          steps = `1. Chuẩn bị (30s): Đặt ${displayItem} ở một đầu phòng làm 'trạm tiếp tế'. Đặt 1 chiếc rổ/ghế ở đầu phòng kia làm 'kho bí mật'.\n` +
-                  `2. Nhiệm vụ hành động: Bé xuất phát, chạy nhanh đến trạm lấy 1 món đồ, giơ cao qua đầu và chạy tiếp sức mang về kho mà không đánh rơi.\n` +
-                  `3. Hoàn thành: Sau khi chuyển hết đồ vật, bé tự đếm to số lượng và thuyết minh ngắn 1 câu cho ba mẹ nghe về công dụng món đồ bé thích nhất.`;
-          safety = "Dọn sạch đường chạy giữa hai trạm, không để trẻ chạy gần bậc tam cấp.";
-        } else {
-          title = `Kỹ Sư Trọng Lực & Cân Bằng ${shortItem}`;
-          skill = "Tư duy Logic STEM, Thăng bằng vật lý & Giải quyết thử thách";
-          steps = `1. Chuẩn bị (30s): Đặt toàn bộ ${displayItem} lên mặt bàn phẳng.\n` +
-                  `2. Nhiệm vụ hành động: Bé tự sáng tạo cách xếp chồng các món đồ lên nhau thành một ngọn tháp cao nhất có thể mà không bị ngã đổ trong 10 giây.\n` +
-                  `3. Hoàn thành: Đo xem ngọn tháp cao được bao nhiêu gang tay của bé, tự vẽ lại kết cấu chiến thắng ra giấy để ghi danh kỷ lục gia đình.`;
-          safety = "Dùng đồ vật nhẹ, tránh đồ sứ hoặc thủy tinh dễ nứt vỡ khi đổ tháp.";
-        }
-      }
-
-      return {
-        'STT': 'AI-' + Math.floor(1000 + Math.random() * 9000),
-        'Tên trò chơi': title,
-        'Độ tuổi': ageGroup,
-        'Vị trí / Không gian': "Trong nhà",
-        'Vật dụng chính (0đ)': prompt,
-        'Kỹ năng phát triển': skill,
-        'Cách chơi (Nhiệm vụ 3 bước)': steps,
-        'Rà soát An toàn (Safety Rule)': safety
-      };
-    }
-    function renderAiResultCard(game) {
-      document.getElementById('ai-result-title').innerText = game['Tên trò chơi'];
-      document.getElementById('ai-result-age').innerText = game['Độ tuổi'];
-      document.getElementById('ai-result-skill').innerText = "🎯 Kỹ năng: " + game['Kỹ năng phát triển'];
-      document.getElementById('ai-result-items').innerText = game['Vật dụng chính (0đ)'];
-      
-      const formattedSteps = game['Cách chơi (Nhiệm vụ 3 bước)'].split('\n').map(s => `<p>${escapeHtml(s)}</p>`).join('');
-      document.getElementById('ai-result-steps').innerHTML = formattedSteps;
-      document.getElementById('ai-result-safety').innerText = game['Rà soát An toàn (Safety Rule)'];
-      
-      // Dynamic Vector for AI Game
-      const illustration = getIllustrationForGame(game);
-      document.getElementById('ai-result-illustration').innerHTML = illustration;
-    }
-
-    function markAiCompleted() {
-      if (!currentGeneratedAiGame) return;
-      STATE.history.unshift({
-        id: currentGeneratedAiGame['STT'],
-        title: currentGeneratedAiGame['Tên trò chơi'],
-        age: currentGeneratedAiGame['Độ tuổi'],
-        date: new Date().toLocaleDateString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }),
-        minutes: 20
-      });
-      localStorage.setItem('smartplay_history', JSON.stringify(STATE.history));
-      if (typeof confetti === 'function') confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
-      showToast("🎉 Tuyệt vời! Bé đã chinh phục trò chơi do AI phát minh!", "success");
-      updateBadgePill();
-      updateJourneyStats();
-    }
-
-    function printAiCard() {
-      if (!currentGeneratedAiGame) return;
-      const printBox = document.getElementById('print-container');
-      printBox.innerHTML = generateCardHtmlForPrint(currentGeneratedAiGame);
-      printBox.classList.remove('hidden');
-      window.print();
-      printBox.classList.add('hidden');
-    }
-
-    window.addEventListener('DOMContentLoaded', async () => {
-      updateAiQuotaDisplay();
-      if (!localStorage.getItem("smartplay_accepted_terms")) openLegalModal();
-      await loadAllGameFiles();
-      switchLanguage(currentLang);
-      updateBadgePill();
-      updateJourneyStats();
-    });
-  </script>
-</body>
-</html>
+          safety = "Ki
